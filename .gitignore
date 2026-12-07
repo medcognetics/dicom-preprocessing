@@ -130,6 +130,8 @@ dmypy.json
 .pyre/
 node_modules/
 bindings/.node.napi-stage-*/
+bindings/.napi-rs-filesystem-reconciliation.*.swp
+bindings/node/.napi-rs-filesystem-transaction.swp*/
 
 **/*@neomake*.py
 

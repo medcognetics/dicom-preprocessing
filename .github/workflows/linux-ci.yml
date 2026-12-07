@@ -47,7 +47,7 @@ jobs:
       - name: Install CMake 3.31.12
         shell: bash
         run: |
-          if ! command -v cmake >/dev/null 2>&1; then
+          if ! cmake --version 2>/dev/null | grep -Fxq "cmake version 3.31.12"; then
             archive="cmake-3.31.12-linux-x86_64"
             curl --proto '=https' --tlsv1.2 -sSfL -o "$RUNNER_TEMP/$archive.tar.gz" \
               "https://github.com/Kitware/CMake/releases/download/v3.31.12/$archive.tar.gz"
@@ -103,7 +103,7 @@ jobs:
       - name: Install CMake 3.31.12
         shell: bash
         run: |
-          if ! command -v cmake >/dev/null 2>&1; then
+          if ! cmake --version 2>/dev/null | grep -Fxq "cmake version 3.31.12"; then
             archive="cmake-3.31.12-linux-x86_64"
             curl --proto '=https' --tlsv1.2 -sSfL -o "$RUNNER_TEMP/$archive.tar.gz" \
               "https://github.com/Kitware/CMake/releases/download/v3.31.12/$archive.tar.gz"
@@ -151,7 +151,7 @@ jobs:
       - name: Install CMake 3.31.12
         shell: bash
         run: |
-          if ! command -v cmake >/dev/null 2>&1; then
+          if ! cmake --version 2>/dev/null | grep -Fxq "cmake version 3.31.12"; then
             archive="cmake-3.31.12-linux-x86_64"
             curl --proto '=https' --tlsv1.2 -sSfL -o "$RUNNER_TEMP/$archive.tar.gz" \
               "https://github.com/Kitware/CMake/releases/download/v3.31.12/$archive.tar.gz"
@@ -221,7 +221,7 @@ jobs:
       - name: Install CMake 3.31.12
         shell: bash
         run: |
-          if ! command -v cmake >/dev/null 2>&1; then
+          if ! cmake --version 2>/dev/null | grep -Fxq "cmake version 3.31.12"; then
             archive="cmake-3.31.12-linux-x86_64"
             curl --proto '=https' --tlsv1.2 -sSfL -o "$RUNNER_TEMP/$archive.tar.gz" \
               "https://github.com/Kitware/CMake/releases/download/v3.31.12/$archive.tar.gz"

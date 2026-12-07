@@ -8,7 +8,6 @@ use rayon::prelude::*;
 use std::fs::File;
 use std::io::{BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::PathBuf;
-use std::str::FromStr;
 use tiff::decoder::Decoder;
 use tiff::TiffError;
 
@@ -134,11 +133,7 @@ where
     /// Read a file containing a list of paths and return an iterator of results.
     fn read_paths(&self) -> IOResult<impl Iterator<Item = IOResult<PathBuf>>> {
         let reader = BufReader::new(File::open(self.as_ref())?);
-        let result = reader.lines().map(|s| match s {
-            Ok(s) => PathBuf::from_str(s.as_str())
-                .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidInput, e)),
-            Err(e) => Err(e),
-        });
+        let result = reader.lines().map(|line| line.map(PathBuf::from));
         Ok(result)
     }
 }
@@ -201,7 +196,7 @@ where
             .location(dir)
             .build()
             .filter(move |file| file.is_dicom_file_or(false))
-            .map(|file| PathBuf::from_str(file.as_str()).unwrap());
+            .map(|file| PathBuf::from(file.as_str()));
         Ok(result)
     }
 
@@ -304,7 +299,7 @@ where
             .location(dir)
             .build()
             .filter(move |file| file.is_tiff_file_or(false))
-            .map(|file| PathBuf::from_str(file.as_str()).unwrap());
+            .map(|file| PathBuf::from(file.as_str()));
         Ok(result)
     }
 

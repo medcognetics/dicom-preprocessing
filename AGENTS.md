@@ -50,8 +50,8 @@ Keep `dicom-pixeldata` (and `dicom`) without default features, and never enable 
 Keep orientation policy outside this repository. Preprocessing may apply caller-selected horizontal or vertical flips and must report them in transformation metadata, but DICOM metadata must not implicitly select a flip.
 
 Python style is formatter-driven:
-- Ruff is the formatter/import sorter and is configured in `pyproject.toml` (`line-length = 120`, `target-version = "py310"`).
-- basedpyright type checking is configured in `pyproject.toml` (`pythonVersion = "3.10"`, `typeCheckingMode = "basic"`).
+- Ruff is the formatter/import sorter and is configured in `pyproject.toml` (`line-length = 120`, `target-version = "py311"`).
+- basedpyright type checking is configured in `pyproject.toml` (`pythonVersion = "3.11"`, `typeCheckingMode = "basic"`).
 - Test files use `test_*.py`; test functions use `test_*`.
 
 ## CI Quality Pipeline
@@ -60,10 +60,10 @@ Python style is formatter-driven:
 - This repository is public. Every job uses a literal GitHub-hosted runner label, such as `ubuntu-24.04`. Do not use self-hosted runners or runner expressions: a fork pull request runs its own copy of the workflow and can change any `runs-on` value. Self-hosted runners must not serve public repositories.
 - Jobs must install every toolchain and dependency they use and must not rely on prior runner state.
 - `Linux / Python`, `Linux / Node`, and `Linux / Minimum versions` require `Linux / Rust`. After Rust passes, the three jobs run independently.
-- `Linux / Rust` uses Rust 1.97.1 and runs `make quality-rust` and `make test-rust`. `Linux / Python` tests Python 3.14 with NumPy 2.4.6. `Linux / Node` tests Node 24.18 and 26.5, with quality checks on Node 26.5.
-- `Linux / Minimum versions` uses the same runner as the other Linux jobs and tests Rust 1.89.0, Python 3.10 with NumPy 2.2.6, and Node 22.13. Regular CI uses direct tests and does not run the commit-pinned Git-install contract.
+- `Linux / Rust` uses Rust 1.100.1 and runs `make quality-rust` and `make test-rust`. `Linux / Python` tests Python 3.14 with NumPy 2.5.5. `Linux / Node` tests Node 24.23.0 and 26.14.0, with quality checks on Node 26.14.0.
+- `Linux / Minimum versions` uses the same runner as the other Linux jobs and tests Rust 1.89.0, Python 3.11 with NumPy 2.4.6, and Node 22.13 with strict npm engine checks. Regular CI uses direct tests and does not run the commit-pinned Git-install contract.
 - The `Nightly Build` workflow runs daily at `06:17 UTC`, for exact semantic-version tags, and by manual dispatch. Its `Nightly / Build and install` job uses `ubuntu-24.04`, runs `make build` and `make test-build`, and verifies the full commit-pinned npm `install` and `ci` pathways. Artifacts and the clean job-scoped Cargo target live only under the runner's temporary directory, and no output is uploaded.
-- The `Cross-platform CI` workflow runs Windows x64 on `windows-2022` and native macOS arm64 on `macos-15` every Sunday at `05:17 UTC`, for exact semantic-version tags, and by manual dispatch. It tests Node 26.5 and the full Git-install contract; Windows also runs the focused file-identifier test.
+- The `Cross-platform CI` workflow runs Windows x64 on `windows-2022` and native macOS arm64 on `macos-15` every Sunday at `05:17 UTC`, for exact semantic-version tags, and by manual dispatch. It tests Node 26.14.0 and the full Git-install contract; Windows also runs the focused file-identifier test.
 - The independent `Dependency Health` workflow runs every Monday at `07:17 UTC` and by manual dispatch. `Dependency Health / Security Audit` fails on unsuppressed Rust, Python, Node, or workflow-security findings and on incomplete scans. `Dependency Health / Deprecation Report` reports unmaintained, yanked, deprecated, future-incompatible, and runtime-lifecycle findings without failing on findings; command or parse failures still fail the job.
 - Linux and nightly jobs do not use Actions caches. Scheduled hosted cross-platform jobs cache only lockfile-scoped npm and Cargo downloads, never Rust build targets. No workflow uploads retained artifacts.
 

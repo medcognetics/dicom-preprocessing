@@ -40,6 +40,8 @@ syntax and returns a report; treat `passed: false` as a failed check. See
 
 ### Building Distributable Artifacts
 
+Python requires version 3.11 or newer. CI tests Python 3.11 and 3.14. The Python 3.11 minimum lets the development and test environments use the Pillow 13 security fixes.
+
 Run `make build` to create release artifacts for all supported Linux package surfaces:
 
 - an executable-preserving archive of the Rust command-line binaries under `dist/rust/`
@@ -375,6 +377,8 @@ After removing `node_modules`, the generated lockfile can reproduce the installa
 npm records the full commit SHA in `package-lock.json`. During a Git install, the package `prepare` script compiles the N-API module for the host and packs the generated JavaScript, declarations, and local `.node` binary. The source build requires Git, npm 10 or newer, Rust and Cargo 1.89.0 or newer, and a supported Node release: Node 22.13 or newer in the Node 22 line, Node 24, or Node 26. A native toolchain is also required: GNU build tools on Linux, Xcode command-line tools on macOS, or MSVC Build Tools on Windows, plus CMake 3.x or newer for the bundled libjpeg-turbo.
 
 Supported hosts are Linux x64 GNU, macOS arm64, and Windows x64 MSVC.
+
+The npm development graph pins `@napi-rs/lzma` at 1.4.5 to support source builds with Node 22.13 and 24.0. Use strict npm engine checks when changing the pin.
 
 ```ts
 import { prepareDicom, renderDisplayFrame, renderFrame } from '@medcognetics/dicom-preprocessing'

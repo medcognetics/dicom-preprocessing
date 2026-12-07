@@ -9,11 +9,11 @@ import pytest
 REPOSITORY_ROOT = Path(__file__).parents[1]
 DEPENDENCY_HEALTH_PATH = REPOSITORY_ROOT / "scripts" / "ci" / "dependency_health.py"
 SCANNER_VERSIONS = {
-    "Cargo Audit": "cargo-audit 0.22.1",
-    "uv": "uv 0.11.18",
+    "Cargo Audit": "cargo-audit 0.23.0",
+    "uv": "uv 0.13.13",
     "npm": "11.0.0",
-    "Rust": "rustc 1.97.1",
-    "zizmor": "zizmor 1.27.0",
+    "Rust": "rustc 1.100.1",
+    "zizmor": "zizmor 1.33.1",
 }
 
 
@@ -62,8 +62,8 @@ def test_clean_security_audit_succeeds(monkeypatch: pytest.MonkeyPatch) -> None:
             ),
             "",
         ),
-        "uv audit 3.10": dependency_health.CommandResult(
-            "uv audit 3.10",
+        "uv audit 3.11": dependency_health.CommandResult(
+            "uv audit 3.11",
             ("uv", "audit"),
             0,
             json.dumps({"summary": {}, "vulnerabilities": [], "adverse_statuses": []}),
@@ -149,8 +149,8 @@ def test_security_audit_fails_on_findings(monkeypatch: pytest.MonkeyPatch) -> No
             ),
             "",
         ),
-        "uv audit 3.10": dependency_health.CommandResult(
-            "uv audit 3.10",
+        "uv audit 3.11": dependency_health.CommandResult(
+            "uv audit 3.11",
             ("uv", "audit"),
             0,
             json.dumps({"summary": {}, "vulnerabilities": [], "adverse_statuses": []}),
@@ -240,8 +240,8 @@ def test_deprecation_audit_reports_findings_without_failing(monkeypatch: pytest.
             "0 dependencies had future-incompatible warnings",
             "",
         ),
-        "uv audit 3.10": dependency_health.CommandResult(
-            "uv audit 3.10",
+        "uv audit 3.11": dependency_health.CommandResult(
+            "uv audit 3.11",
             ("uv", "audit"),
             0,
             json.dumps({"summary": {}, "vulnerabilities": [], "adverse_statuses": []}),

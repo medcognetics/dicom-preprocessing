@@ -26,7 +26,7 @@ VERSION_TAG_FILTER = '"v[0-9]+.[0-9]+.[0-9]+"'
 NIGHTLY_CRON = '"17 6 * * *"'
 CROSS_PLATFORM_CRON = '"17 5 * * 0"'
 DEPENDENCY_HEALTH_CRON = '"17 7 * * 1"'
-MINIMUM_SAFE_JS_YAML_VERSION = (4, 3, 1)
+MINIMUM_SAFE_JS_YAML_VERSION = (4, 3, 2)
 WINDOWS_INODE_TEST_COMMAND = "cargo test -p dicom-preprocessing --lib file::tests::test_inode_sort"
 SHA_PINNED_ACTION_PATTERN = re.compile(r"^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+@[0-9a-f]{40}$")
 JOB_KEY_PATTERN = re.compile(r"^  ([a-zA-Z0-9_-]+):$")
@@ -203,25 +203,26 @@ def test_linux_jobs_cover_current_and_minimum_runtime_boundaries() -> None:
     node_job = github_job_definition(config, "node")
     minimum_job = github_job_definition(config, "minimum_versions")
 
-    assert "rustup toolchain install 1.97.1" in rust_job
+    assert "rustup toolchain install 1.100.1" in rust_job
     assert "make quality-rust" in rust_job
     assert "make test-rust" in rust_job
 
     assert 'python-version: "3.14"' in python_job
-    assert 'assert numpy.__version__ == "2.4.6"' in python_job
+    assert 'assert numpy.__version__ == "2.5.5"' in python_job
     assert "make init-no-project" in python_job
     assert "make quality-python" in python_job
     assert "make test-python-ci" in python_job
 
-    assert 'node-version: "24.18.0"' in node_job
-    assert 'node-version: "26.5.0"' in node_job
+    assert 'node-version: "24.23.0"' in node_job
+    assert 'node-version: "26.14.0"' in node_job
     assert node_job.count("make test-node-direct") == 2
     assert "make quality-node" in node_job
 
     assert "rustup toolchain install 1.89.0" in minimum_job
-    assert 'python-version: "3.10"' in minimum_job
-    assert 'assert numpy.__version__ == "2.2.6"' in minimum_job
+    assert 'python-version: "3.11"' in minimum_job
+    assert 'assert numpy.__version__ == "2.4.6"' in minimum_job
     assert 'node-version: "22.13.0"' in minimum_job
+    assert 'npm_config_engine_strict: "true"' in minimum_job
     assert "make test-rust" in minimum_job
     assert "make test-python-ci" in minimum_job
     assert "make test-node-direct" in minimum_job
@@ -250,9 +251,9 @@ def test_nightly_build_is_ephemeral_release_validation() -> None:
     assert "name: Nightly / Build and install" in job
     assert "runs-on: ubuntu-24.04" in job
     assert "timeout-minutes: 60" in job
-    assert "rustup toolchain install 1.97.1" in job
+    assert "rustup toolchain install 1.100.1" in job
     assert 'python-version: "3.14"' in job
-    assert 'node-version: "26.5.0"' in job
+    assert 'node-version: "26.14.0"' in job
     assert (
         "ARTIFACT_DIR: ${{ runner.temp }}/dicom-preprocessing-${{ github.run_id }}-${{ github.run_attempt }}/dist"
         in job
@@ -285,8 +286,8 @@ def test_cross_platform_workflow_is_scheduled_and_native() -> None:
     assert "name: Cross-platform / Windows x64" in windows_job
     assert "runs-on: windows-2022" in windows_job
     assert "timeout-minutes: 75" in windows_job
-    assert 'node-version: "26.5.0"' in windows_job
-    assert "rustup toolchain install 1.97.1" in windows_job
+    assert 'node-version: "26.14.0"' in windows_job
+    assert "rustup toolchain install 1.100.1" in windows_job
     assert 'test "$(node -p process.arch)" = x64' in windows_job
     assert WINDOWS_INODE_TEST_COMMAND in windows_job
 
@@ -294,8 +295,8 @@ def test_cross_platform_workflow_is_scheduled_and_native() -> None:
     assert "name: Cross-platform / macOS arm64" in macos_job
     assert "runs-on: macos-15" in macos_job
     assert "timeout-minutes: 30" in macos_job
-    assert 'node-version: "26.5.0"' in macos_job
-    assert "rustup toolchain install 1.97.1" in macos_job
+    assert 'node-version: "26.14.0"' in macos_job
+    assert "rustup toolchain install 1.100.1" in macos_job
     assert 'test "$(node -p process.arch)" = arm64' in macos_job
 
     for job_name in CROSS_PLATFORM_JOBS:
@@ -325,9 +326,9 @@ def test_dependency_health_jobs_are_independent_and_read_only() -> None:
         assert "needs:" not in job
         assert "contents: write" not in job
         assert "upload-artifact" not in job
-    assert "cargo-audit --version 0.22.1" in config
-    assert 'version: "0.11.18"' in config
-    assert "zizmor==1.27.0" in config
+    assert "cargo-audit --version 0.23.0" in config
+    assert 'version: "0.13.13"' in config
+    assert "zizmor==1.33.1" in config
     assert "scripts/ci/dependency_health.py security" in config
     assert "scripts/ci/dependency_health.py deprecation" in config
 

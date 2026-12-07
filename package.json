@@ -33,8 +33,11 @@
     ]
   },
   "devDependencies": {
-    "@napi-rs/cli": "3.7.2",
-    "@types/node": "24.13.2",
+    "@napi-rs/cli": "3.12.0",
+    "@types/node": "24.19.4",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@napi-rs/lzma": "1.4.5"
   }
 }

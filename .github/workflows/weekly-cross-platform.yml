@@ -26,28 +26,28 @@ jobs:
         with:
           persist-credentials: false
           clean: true
-      # actions/setup-node v7.0.0
+      # actions/setup-node v7.2.0
       - name: Set up trusted Node cache
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
         with:
-          node-version: "26.5.0"
+          node-version: "26.14.0"
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Verify native architecture
         shell: bash
         run: test "$(node -p process.arch)" = x64
-      - name: Install Rust 1.97.1
+      - name: Install Rust 1.100.1
         shell: pwsh
         run: |
-          rustup toolchain install 1.97.1 --profile minimal
-          rustup default 1.97.1
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
           rustc --version
           cargo --version
-      # Swatinem/rust-cache v2.9.1
+      # Swatinem/rust-cache v2.9.3
       - name: Cache trusted Cargo downloads
-        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
         with:
-          shared-key: cross-platform-${{ runner.os }}-${{ runner.arch }}-rust-1.97.1-node-26.5.0
+          shared-key: cross-platform-${{ runner.os }}-${{ runner.arch }}-rust-1.100.1-node-26.14.0
           cache-targets: false
           cache-bin: false
       - name: Install Node dependencies
@@ -86,19 +86,19 @@ jobs:
         with:
           persist-credentials: false
           clean: true
-      # actions/setup-node v7.0.0
+      # actions/setup-node v7.2.0
       - name: Set up trusted Node cache
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
         with:
-          node-version: "26.5.0"
+          node-version: "26.14.0"
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Verify native architecture
         run: test "$(node -p process.arch)" = arm64
-      - name: Install Rust 1.97.1
+      - name: Install Rust 1.100.1
         run: |
-          rustup toolchain install 1.97.1 --profile minimal
-          rustup default 1.97.1
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
           rustc --version
           cargo --version
       - name: Report CPU target resolution
@@ -108,11 +108,11 @@ jobs:
           rustc --print cfg -C target-cpu=native | grep target_feature | tr '\n' ' '; echo
           echo "build features ($RUSTFLAGS):"
           rustc --print cfg $RUSTFLAGS | grep target_feature | tr '\n' ' '; echo
-      # Swatinem/rust-cache v2.9.1
+      # Swatinem/rust-cache v2.9.3
       - name: Cache trusted Cargo downloads
-        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # zizmor: ignore[cache-poisoning] schedule, tag, and manual events only
         with:
-          shared-key: cross-platform-${{ runner.os }}-${{ runner.arch }}-rust-1.97.1-node-26.5.0
+          shared-key: cross-platform-${{ runner.os }}-${{ runner.arch }}-rust-1.100.1-node-26.14.0
           cache-targets: false
           cache-bin: false
       - name: Install Node dependencies

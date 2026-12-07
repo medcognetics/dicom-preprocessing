@@ -14,13 +14,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-CARGO_AUDIT_VERSION = "0.22.1"
-UV_VERSION = "0.11.18"
-ZIZMOR_VERSION = "1.27.0"
-PYTHON_VERSIONS = ("3.10", "3.14")
+CARGO_AUDIT_VERSION = "0.23.0"
+UV_VERSION = "0.13.13"
+ZIZMOR_VERSION = "1.33.1"
+PYTHON_VERSIONS = ("3.11", "3.14")
 ZIZMOR_FINDING_EXIT_CODES = {11, 12, 13, 14}
 RUNTIME_STATUS = (
-    "Python 3.10 receives security fixes through October 2026; choose a new minimum before EOL.",
+    "Python 3.11 is the declared minimum and receives security fixes through October 2027.",
     "Node 22 is supported through 2027-04-30, Node 24 through 2028-04-30, and Node 26 through 2029-04-30.",
     "Rust 1.89.0 is the declared minimum supported Rust version; CI also tests the current pinned toolchain.",
 )
@@ -264,7 +264,7 @@ def provenance_table(versions: dict[str, str], commands: list[CommandResult]) ->
 
     inputs = {
         "cargo audit": "Cargo.lock; all locked workspace dependencies",
-        "uv audit 3.10": "uv.lock; build and default development groups for Python 3.10",
+        "uv audit 3.11": "uv.lock; build and default development groups for Python 3.11",
         "uv audit 3.14": "uv.lock; build and default development groups for Python 3.14",
         "npm audit": "package-lock.json; production, development, optional, and peer dependencies",
         "npm ls": "installed package-lock.json dependency graph",
@@ -273,7 +273,7 @@ def provenance_table(versions: dict[str, str], commands: list[CommandResult]) ->
     }
     version_lookup = {
         "cargo audit": versions["Cargo Audit"],
-        "uv audit 3.10": versions["uv"],
+        "uv audit 3.11": versions["uv"],
         "uv audit 3.14": versions["uv"],
         "npm audit": versions["npm"],
         "npm ls": versions["npm"],

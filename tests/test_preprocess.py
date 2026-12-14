@@ -1,13 +1,65 @@
 import shutil
+from io import BytesIO
 from pathlib import Path
 from typing import Any, cast
 
 import numpy as np
 import pydicom
 import pytest
+from PIL import Image
 from pydicom.data import get_testdata_file
+from pydicom.dataset import Dataset
+from pydicom.encaps import encapsulate
+from pydicom.uid import ExplicitVRLittleEndian, JPEG2000Lossless
 
 import dicom_preprocessing as dp
+
+VERIFICATION_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "verification"
+
+
+def test_voi_lut_preserves_declared_16_bit_scale():
+    dataset = pydicom.dcmread(VERIFICATION_FIXTURES / "explicit.dcm")
+    dataset.BitsAllocated, dataset.BitsStored, dataset.HighBit = 16, 16, 15
+    dataset.PixelRepresentation = 0
+    dataset.PixelData = np.tile(np.arange(8, dtype="<u2"), (8, 1)).tobytes()
+    lut = Dataset()
+    lut.add_new((0x0028, 0x3002), "US", [8, 0, 16])
+    expected = np.arange(8, dtype=np.uint16) * 256
+    lut.add_new((0x0028, 0x3006), "US", expected.tolist())
+    dataset.VOILUTSequence = [lut]
+    stream = BytesIO()
+    dataset.save_as(stream, enforce_file_format=True)
+
+    preprocessor = dp.Preprocessor(crop=False, use_padding=False)
+    result = dp.preprocess_stream_u16(stream.getvalue(), preprocessor)
+    np.testing.assert_array_equal(result[0, :, :, 0], np.tile(expected, (8, 1)))
+
+
+def test_preprocess_high_compression_ratio_lossless_jpeg2000():
+    dataset = pydicom.dcmread(VERIFICATION_FIXTURES / "j2k-lossless.dcm")
+    dataset.Rows, dataset.Columns = 4096, 2048
+    dataset.BitsAllocated, dataset.BitsStored, dataset.HighBit = 16, 16, 15
+    dataset.PixelRepresentation = 0
+    dataset.file_meta.TransferSyntaxUID = JPEG2000Lossless
+    pixels = np.tile(np.arange(dataset.Columns, dtype=np.uint16), (dataset.Rows, 1))
+    codestream = BytesIO()
+    Image.fromarray(pixels).save(codestream, format="JPEG2000", no_jp2=True, irreversible=False)
+    assert pixels.nbytes >= 16 * 1024 * 1024
+    assert len(codestream.getvalue()) * 64 < pixels.nbytes
+    dataset.PixelData = encapsulate([codestream.getvalue()])
+    stream = BytesIO()
+    dataset.save_as(stream, enforce_file_format=True)
+
+    preprocessor = dp.Preprocessor(crop=False, use_padding=False)
+    result = dp.preprocess_stream_u16(stream.getvalue(), preprocessor)
+    assert result.shape == (1, dataset.Rows, dataset.Columns, 1)
+    dataset.file_meta.TransferSyntaxUID = ExplicitVRLittleEndian
+    dataset.PixelData = pixels.astype("<u2", copy=False).tobytes()
+    dataset["PixelData"].is_undefined_length = False
+    reference = BytesIO()
+    dataset.save_as(reference, enforce_file_format=True)
+    expected = dp.preprocess_stream_u16(reference.getvalue(), preprocessor)
+    np.testing.assert_array_equal(result, expected)
 
 
 def get_testdata_filepath(name: str) -> str:

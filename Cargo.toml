@@ -13,8 +13,11 @@ crate-type = ["lib", "cdylib"]
 [dependencies]
 # dicom-pixeldata's `native`/`jpeg`/`rle` features are deliberately off: this crate registers its
 # own JPEG (libjpeg-turbo) and RLE readers for those transfer syntaxes (#128).
-dicom = { version = "0.10.0", default-features = false, features = ["inventory-registry"] }
-dicom-pixeldata = { version = "0.10.0", default-features = false, features = ["deflate", "image", "ndarray", "openjpeg-sys", "rayon"] }
+dicom = { version = "=0.10.0", default-features = false, features = ["inventory-registry"] }
+dicom-pixeldata = { version = "=0.10.0", default-features = false, features = ["deflate", "image", "ndarray", "openjpeg-sys", "rayon"] }
+# Keep 0.10.0 until dicom-rs fixes VOI LUT scaling and JPEG 2000 decoding at high compression ratios.
+# The registry needs an exact pin because dicom-rs otherwise accepts 0.10 patch releases.
+dicom-transfer-syntax-registry = "=0.10.0"
 turbojpeg-sys = { version = "=1.2.0", default-features = false, features = ["cmake"] }
 indicatif = { version= "0.18.4", features= ["rayon"] }
 clap = { version = "4.6.1", features = ["derive"] }

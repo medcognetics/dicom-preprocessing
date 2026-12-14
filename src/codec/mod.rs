@@ -11,7 +11,7 @@ use std::borrow::Cow;
 use dicom::encoding::adapters::{decode_error, DecodeResult, PixelDataObject};
 use dicom::encoding::snafu::{ensure, OptionExt};
 use dicom::encoding::{submit_ele_transfer_syntax, Codec, NeverAdapter, NeverPixelAdapter};
-use dicom::transfer_syntax::{TransferSyntaxIndex, TransferSyntaxRegistry};
+use dicom_transfer_syntax_registry::{TransferSyntaxIndex, TransferSyntaxRegistry};
 
 mod jpeg;
 mod rle;

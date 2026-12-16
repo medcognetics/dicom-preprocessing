@@ -11,7 +11,7 @@ use std::borrow::Cow;
 use dicom::encoding::adapters::{decode_error, DecodeResult, PixelDataObject};
 use dicom::encoding::snafu::{ensure, OptionExt};
 use dicom::encoding::{submit_ele_transfer_syntax, Codec, NeverAdapter, NeverPixelAdapter};
-use dicom::transfer_syntax::{TransferSyntaxIndex, TransferSyntaxRegistry};
+use dicom_transfer_syntax_registry::{TransferSyntaxIndex, TransferSyntaxRegistry};
 
 mod jpeg;
 mod rle;
@@ -258,8 +258,10 @@ mod tests {
         let samples: Vec<u64> = match decoded.bits_allocated() {
             16 => decoded
                 .data()
-                .chunks_exact(2)
-                .map(|pair| u64::from(u16::from_le_bytes([pair[0], pair[1]])))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|pair| u64::from(u16::from_le_bytes(*pair)))
                 .collect(),
             _ => decoded
                 .data()

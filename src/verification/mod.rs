@@ -218,13 +218,17 @@ fn snapshot(
             SampleType::I8 => frame.data.iter().map(|&v| i32::from(v as i8)).collect(),
             SampleType::U16 => frame
                 .data
-                .chunks_exact(2)
-                .map(|v| i32::from(u16::from_ne_bytes([v[0], v[1]])))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|v| i32::from(u16::from_ne_bytes(*v)))
                 .collect(),
             SampleType::I16 => frame
                 .data
-                .chunks_exact(2)
-                .map(|v| i32::from(i16::from_ne_bytes([v[0], v[1]])))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|v| i32::from(i16::from_ne_bytes(*v)))
                 .collect(),
         };
         let layout = frame.width == expected.width

@@ -107,6 +107,7 @@ export interface VerificationReport {
   cases: VerificationCaseResult[]
   codecs: VerificationCodecResult[]
 }
+
 export declare class PreparedDicom {
   get framePlan(): FramePlan
   renderFrame(frameIndex: number): RenderedFrame

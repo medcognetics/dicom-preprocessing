@@ -23,27 +23,27 @@ jobs:
         with:
           persist-credentials: false
           clean: true
-      # actions/setup-python v7.0.0
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+      # actions/setup-python v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.14"
-      # actions/setup-node v7.0.0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+      # actions/setup-node v7.2.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26.5.0"
+          node-version: "26.14.0"
           package-manager-cache: false
-      # astral-sh/setup-uv v8.3.2
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+      # astral-sh/setup-uv v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
-          version: "0.11.18"
+          version: "0.13.13"
           enable-cache: false
       - name: Install Rust and Cargo Audit
         run: |
-          rustup toolchain install 1.97.1 --profile minimal
-          rustup default 1.97.1
-          cargo install cargo-audit --version 0.22.1 --locked
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          cargo install cargo-audit --version 0.23.0 --locked
       - name: Verify zizmor version
-        run: uvx --from zizmor==1.27.0 zizmor --version
+        run: uvx --from zizmor==1.33.1 zizmor --version
       - name: Run security audit
         run: python scripts/ci/dependency_health.py security
 
@@ -57,25 +57,25 @@ jobs:
         with:
           persist-credentials: false
           clean: true
-      # actions/setup-python v7.0.0
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+      # actions/setup-python v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.14"
-      # actions/setup-node v7.0.0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+      # actions/setup-node v7.2.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "26.5.0"
+          node-version: "26.14.0"
           package-manager-cache: false
-      # astral-sh/setup-uv v8.3.2
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+      # astral-sh/setup-uv v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
-          version: "0.11.18"
+          version: "0.13.13"
           enable-cache: false
       - name: Install Rust and Cargo Audit
         run: |
-          rustup toolchain install 1.97.1 --profile minimal
-          rustup default 1.97.1
-          cargo install cargo-audit --version 0.22.1 --locked
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          cargo install cargo-audit --version 0.23.0 --locked
       - name: Install Node dependency graph
         run: npm ci --ignore-scripts
       - name: Run deprecation report
